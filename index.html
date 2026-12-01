@@ -30,17 +30,18 @@
   --band-2:#2A383B;
   --band-ink:#E6EEEE;
   --band-muted:#9FB3B6;
+  --bad:#C2410C;
   color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#172022; --surface:#1D282A; --ink:#E6EEEE; --muted:#9FB3B6; --slate:#7F9EA2;
-    --link:#32D9CB; --rule:#2C3A3D; --band:#10181A; --band-2:#1A2427;
+    --link:#32D9CB; --bad:#FB923C; --rule:#2C3A3D; --band:#10181A; --band-2:#1A2427;
   }
 }
 :root[data-theme="dark"]{
   --bg:#172022; --surface:#1D282A; --ink:#E6EEEE; --muted:#9FB3B6; --slate:#7F9EA2;
-  --link:#32D9CB; --rule:#2C3A3D; --band:#10181A; --band-2:#1A2427;
+  --link:#32D9CB; --bad:#FB923C; --rule:#2C3A3D; --band:#10181A; --band-2:#1A2427;
 }
 
 *{box-sizing:border-box}
@@ -154,6 +155,25 @@ footer .mono{width:24px; height:23px}
   section{padding-top:3.5rem}
 }
 @media (max-width:420px){ .nav{flex-direction:column; align-items:flex-start} }
+/* agent failure replay */
+.run{font-size:.95rem}
+.run-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:.75rem}
+.run-head b{font-weight:700}
+.run-replay{font:inherit;font-size:.85rem;background:none;border:1px solid var(--rule);color:var(--ink);padding:.2rem .7rem;cursor:pointer}
+.run-lane{display:grid;grid-template-columns:6.5rem 1fr 7.5rem;gap:.6rem;align-items:center;margin-bottom:.45rem}
+.run-track{height:.6rem;background:var(--rule);position:relative}
+.run-fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--muted)}
+.run-lane[data-s=done] .run-fill{background:var(--link)}
+.run-lane[data-s=error] .run-fill{background:var(--bad)}
+.run-note{font-size:.8rem;line-height:1.1rem;height:1.1rem;color:var(--muted);margin:-.3rem 0 .2rem}
+.run-lane[data-s=error] + .run-note{color:var(--bad)}
+.run-judge{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.run-judge[data-v=approve]{color:var(--link);font-weight:700}
+.run-judge[data-v=reject]{color:var(--bad);font-weight:700}
+.run-say{margin:.9rem 0 0;padding-top:.7rem;border-top:1px solid var(--rule);min-height:3em}
+@media (max-width:480px){.run-lane{grid-template-columns:5.5rem 1fr 6rem}}
+.run{margin:.25rem 0 1rem; max-width:34rem}
+.run-cap{color:var(--muted); font-size:.85rem; margin:.4rem 0 0}
 </style>
 </head>
 <body>
@@ -219,7 +239,7 @@ footer .mono{width:24px; height:23px}
         </div>
       </article>
 
-      <article class="item">
+      <article class="item" id="agent-pipeline">
         <div>
           <h3>Ticket-to-merge agent pipeline</h3>
           <p class="meta">Gabb Wireless</p>
@@ -228,6 +248,14 @@ footer .mono{width:24px; height:23px}
         <div class="body">
           <p>Seven agents that take a ticket from code to tests to QA to security review, and hand back a merge request ready for a human.</p>
           <p>The review agents also flag marketing language that needs a compliance look before it ships. Every coding agent reads the same shared standards, so they all build the same way.</p>
+          <p>The part worth showing is what happens when an agent gets it wrong. I rebuilt the pattern in LangGraph as a public demo: a planner, four workers reviewing a product page in parallel, and a judge. Three of the workers fail on purpose, a different way each.</p>
+          <div class="run" id="run">
+            <div class="run-head"><span><b>Planner</b> → 4 workers → <b>Judge</b></span><button class="run-replay" type="button">Replay</button></div>
+            <div class="run-lanes"></div>
+            <p class="run-say" aria-live="polite"></p>
+          </div>
+          <p class="run-cap">Recorded run, replayed 2.4x slower. The workers are rule-based stand-ins for model calls; the retries, schema check and judge are the real thing.</p>
+          <p><a href="https://github.com/aaronmatson1/agent-failure-demo">See the code and the three failure types</a></p>
         </div>
       </article>
 
@@ -340,5 +368,83 @@ footer .mono{width:24px; height:23px}
   </div>
 </footer>
 
+<script>window.RUN_TRACE=[{"t":0.0,"node":"planner","check":null,"event":"plan","checks":["seo","accessibility","pricing","copy"]},{"t":0.0,"node":"worker","check":"seo","event":"start","attempt":1,"feedback":null},{"t":0.0,"node":"worker","check":"accessibility","event":"start","attempt":1,"feedback":null},{"t":0.0,"node":"worker","check":"pricing","event":"start","attempt":1,"feedback":null},{"t":0.0,"node":"worker","check":"copy","event":"start","attempt":1,"feedback":null},{"t":0.61,"node":"worker","check":"seo","event":"done","attempt":1,"findings":2},{"t":0.71,"node":"worker","check":"copy","event":"error","attempt":1,"kind":"MalformedOutput","detail":"expected a list of findings, got str"},{"t":0.91,"node":"worker","check":"accessibility","event":"done","attempt":1,"findings":3},{"t":1.01,"node":"worker","check":"pricing","event":"error","attempt":1,"kind":"TimeoutError","detail":"price service didn't answer within 1s"},{"t":1.12,"node":"worker","check":"copy","event":"start","attempt":2,"feedback":null},{"t":1.42,"node":"worker","check":"pricing","event":"start","attempt":2,"feedback":null},{"t":1.82,"node":"worker","check":"copy","event":"done","attempt":2,"findings":1},{"t":2.43,"node":"worker","check":"pricing","event":"done","attempt":2,"findings":1},{"t":2.43,"node":"judge","check":"seo","event":"approve","reason":null},{"t":2.43,"node":"judge","check":"accessibility","event":"reject","reason":"evidence not on the page: <img src=\"/img/hero-banner.jpg\">"},{"t":2.43,"node":"judge","check":"pricing","event":"approve","reason":null},{"t":2.43,"node":"judge","check":"copy","event":"approve","reason":null},{"t":2.43,"node":"worker","check":"accessibility","event":"start","attempt":2,"feedback":"evidence not on the page: <img src=\"/img/hero-banner.jpg\">"},{"t":3.34,"node":"worker","check":"accessibility","event":"done","attempt":2,"findings":2},{"t":3.34,"node":"judge","check":"accessibility","event":"approve","reason":null},{"t":3.34,"node":"report","check":null,"event":"done","approved":4,"total":4}];
+(function () {
+  const root = document.getElementById("run");
+  const SPEED = 2.4;
+  const LABEL = {seo: "SEO", accessibility: "Accessibility", pricing: "Pricing", copy: "Copy"};
+  const SAY = {
+    plan: () => "Planner splits the product page into 4 checks and runs them in parallel.",
+    TimeoutError: e => `${LABEL[e.check]} timed out. Retry policy tries again in 0.4s.`,
+    MalformedOutput: e => `${LABEL[e.check]} answered in prose instead of JSON. Schema check rejects it, retrying.`,
+    reject: e => `Judge: ${LABEL[e.check].toLowerCase()} cited an image that isn't on the page. Sent back with that feedback.`,
+    report: e => `All ${e.total} checks approved. 3 failures caught, none reached the report.`,
+  };
+
+  function start(trace) {
+    const lanes = root.querySelector(".run-lanes"), say = root.querySelector(".run-say");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timers = [], running = {}, ticker;
+
+    function reset() {
+      timers.forEach(clearTimeout); timers = []; running = {}; clearInterval(ticker);
+      lanes.innerHTML = Object.keys(LABEL).map(c =>
+        `<div class="run-lane" data-c="${c}"><span>${LABEL[c]}</span><span class="run-track"><span class="run-fill"></span></span><span class="run-judge">waiting</span></div><div class="run-note" data-c="${c}"></div>`).join("");
+      say.textContent = "";
+    }
+    const q = (sel, c) => lanes.querySelector(`${sel}[data-c="${c}"]`);
+
+    function apply(e, i, animate) {
+      const lane = e.check && q(".run-lane", e.check), note = e.check && q(".run-note", e.check);
+      const fill = lane && lane.querySelector(".run-fill"), judge = lane && lane.querySelector(".run-judge");
+      if (e.event === "plan") say.textContent = SAY.plan();
+      if (e.event === "start") {
+        lane.dataset.s = "working";
+        note.textContent = e.attempt > 1 ? `attempt ${e.attempt}` : "";
+        judge.textContent = e.feedback ? "sent back" : "working";
+        judge.dataset.v = "";
+        const end = trace.slice(i + 1).find(x => x.check === e.check && (x.event === "done" || x.event === "error"));
+        fill.style.width = animate ? "0" : "100%";
+        if (animate) running[e.check] = {fill, t0: performance.now(), ms: (end.t - e.t) * SPEED * 1000};
+      }
+      if (e.event === "error" || (e.event === "done" && lane)) { delete running[e.check]; fill.style.width = "100%"; }
+      if (e.event === "error") {
+        lane.dataset.s = "error";
+        note.textContent = e.kind === "TimeoutError" ? "timed out" : "bad output";
+        judge.textContent = "retrying";
+        say.textContent = SAY[e.kind](e);
+      }
+      if (e.event === "done" && lane) {
+        lane.dataset.s = "done";
+        note.textContent = `${e.findings} finding${e.findings === 1 ? "" : "s"}${e.attempt > 1 ? `, attempt ${e.attempt}` : ""}`;
+        judge.textContent = "with judge";
+      }
+      if (e.event === "approve") { judge.textContent = "✓ approved"; judge.dataset.v = "approve"; }
+      if (e.event === "reject") { judge.textContent = "✗ made up"; judge.dataset.v = "reject"; say.textContent = SAY.reject(e); }
+      if (e.node === "report") say.textContent = SAY.report(e);
+    }
+
+    function play() {
+      reset();
+      if (reduce) return trace.forEach((e, i) => apply(e, i, false));
+      trace.forEach((e, i) => timers.push(setTimeout(() => apply(e, i, true), 400 + e.t * SPEED * 1000)));
+      ticker = setInterval(() => {
+        for (const r of Object.values(running)) r.fill.style.width = Math.min(100, (performance.now() - r.t0) / r.ms * 100) + "%";
+      }, 40);
+      timers.push(setTimeout(() => clearInterval(ticker), 600 + trace.at(-1).t * SPEED * 1000));
+    }
+
+    root.querySelector(".run-replay").addEventListener("click", play);
+    reset();
+    if (location.hash === "#play") return play();
+    new IntersectionObserver((entries, obs) => {
+      if (entries[0].isIntersecting) { obs.disconnect(); play(); }
+    }, {threshold: 0.5}).observe(root);
+  }
+
+  if (window.RUN_TRACE) start(window.RUN_TRACE);
+  else fetch("trace.json").then(r => r.json()).then(start);
+})();
+</script>
 </body>
 </html>
