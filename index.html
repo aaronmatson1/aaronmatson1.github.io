@@ -109,6 +109,14 @@ h2{font-size:clamp(1.8rem,3.5vw,2.4rem); letter-spacing:-.02em; line-height:1.1;
 .outcome{font-weight:700}
 .body ul{margin:.25rem 0 .9rem; padding-left:1.1rem; max-width:40rem}
 .body li{margin-bottom:.35rem}
+.bars{margin:.25rem 0 1.1rem; max-width:32rem}
+.bars figcaption{color:var(--muted); font-size:.9rem; margin-bottom:.5rem}
+.bar{display:grid; grid-template-columns:6.5rem 1fr 1.25rem; align-items:center; gap:.6rem; font-size:.95rem; margin-bottom:.3rem}
+.track{height:.6rem; background:var(--rule)}
+.fill{display:block; height:100%; width:calc(var(--v) / 9 * 100%); background:var(--slate)}
+.bar.best{font-weight:700}
+.bar.best .fill{background:var(--cerulean)}
+.bar .n{text-align:right; font-variant-numeric:tabular-nums}
 
 /* consulting: dark diagonal band */
 .band{
@@ -199,6 +207,15 @@ footer .mono{width:24px; height:23px}
           <p>Developers ask Claude how something in the eCom codebase works and get an answer grounded in our own docs. No more tapping the one person who knows.</p>
           <p>I pitched it, built it, and wrote the guides behind it. 17 of them, one per repo. Claude reads only the section it needs.</p>
           <p class="outcome">A typical answer dropped from 32k tokens of context to 3 to 8k. Developers on the team are installing it now.</p>
+          <p>Then I tested whether it actually finds the right section. On real questions from day-to-day work, plain keyword search got 3 of 9 into the top five. Adding embeddings and a re-ranker got 7 of 9. Both misses were questions the docs only half answer, so the docs are the next fix.</p>
+          <figure class="bars">
+            <figcaption>Right section in the top 5, out of 9 real questions</figcaption>
+            <div class="bar"><span>Keyword</span><span class="track" aria-hidden="true"><span class="fill" style="--v:3"></span></span><span class="n">3</span></div>
+            <div class="bar"><span>Embeddings</span><span class="track" aria-hidden="true"><span class="fill" style="--v:4"></span></span><span class="n">4</span></div>
+            <div class="bar"><span>Combined</span><span class="track" aria-hidden="true"><span class="fill" style="--v:5"></span></span><span class="n">5</span></div>
+            <div class="bar best"><span>Re-ranked</span><span class="track" aria-hidden="true"><span class="fill" style="--v:7"></span></span><span class="n">7</span></div>
+          </figure>
+          <p><a href="https://github.com/aaronmatson1/astro-retrieval-eval">See the same eval run on the public Astro docs, with code</a></p>
         </div>
       </article>
 
