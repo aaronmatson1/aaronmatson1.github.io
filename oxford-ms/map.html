@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>City Maps | City of Oxford Website Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%231f4d3f'/%3E%3Cpath d='M24 9l3 5h-6zM19 15h10v4H19zM15 20h18v3H15zM16 23h3v11h-3zM22.5 23h3v11h-3zM29 23h3v11h-3zM13 34h22v4H13z' fill='%23d9a441'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="concept" role="note">
+  <div class="wrap">
+    <span><strong>Concept design</strong> by Aaron Matson. Not the official City website. Map layers are sample data.</span>
+    <a href="index.html">Back to concept home</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="City of Oxford home">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1f4d3f"/><path d="M24 9l3 5h-6zM19 15h10v4H19zM15 20h18v3H15zM16 23h3v11h-3zM22.5 23h3v11h-3zM29 23h3v11h-3zM13 34h22v4H13z" fill="#d9a441"/></svg>
+      <span class="brand-name">City of Oxford<small>Mississippi</small></span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#government">Government</a></li>
+        <li><a href="index.html#news">News &amp; Events</a></li>
+        <li><a href="map.html" aria-current="page">Maps</a></li>
+        <li><a href="forms.html">Report an Issue</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <button class="tool-btn" type="button" data-textsize aria-pressed="false">A+ Text</button>
+      <button class="tool-btn menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="map-layout">
+  <div class="layers">
+    <h1>City Maps</h1>
+    <p>Search an address or tap the map to see the trash day and nearby services.</p>
+    <form class="addr" id="addr-form" role="search">
+      <label class="sr-only" for="addr">Address</label>
+      <input id="addr" placeholder="e.g. 107 Courthouse Square">
+      <button class="btn" type="submit">Go</button>
+    </form>
+    <p id="addr-msg" role="status" class="hint"></p>
+    <h2 class="kicker" style="margin-top:1.25rem">Layers</h2>
+    <div id="layer-list"></div>
+  </div>
+  <div id="map" role="application" aria-label="Interactive city map"></div>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="app.js"></script>
+<script>
+const C = [34.3662, -89.5190];
+const map = L.map("map").setView(C, 14);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap contributors · Sample layers" }).addTo(map);
+
+const dot = (ll, color, html) => L.circleMarker(ll, { radius: 8, color: "#fff", weight: 3, fillColor: color, fillOpacity: 1 }).bindPopup(html);
+
+// ponytail: rectangle quadrants as stand-in trash zones; real build pulls polygons from the City's GIS (ArcGIS REST / GeoJSON).
+const ZONES = [
+  { day: "Monday", color: "#2c6b57", b: [[34.3662, -89.58], [34.41, -89.5190]] },
+  { day: "Tuesday", color: "#d9a441", b: [[34.3662, -89.5190], [34.41, -89.46]] },
+  { day: "Thursday", color: "#a8432f", b: [[34.32, -89.58], [34.3662, -89.5190]] },
+  { day: "Friday", color: "#5b7fa6", b: [[34.32, -89.5190], [34.3662, -89.46]] },
+];
+const zoneFor = ll => ZONES.find(z => L.latLngBounds(z.b).contains(ll));
+
+const LAYERS = [
+  { name: "Trash pickup zones", color: "#2c6b57", on: true, layer: L.layerGroup(ZONES.map(z => L.rectangle(z.b, { color: z.color, weight: 1, fillOpacity: .08, interactive: false }))) },
+  { name: "City facilities", color: "#a8432f", on: true, layer: L.layerGroup([
+    dot(C, "#a8432f", "<b>Oxford City Hall</b><br>107 Courthouse Square<br>Mon–Fri 8–5"),
+  ]) },
+  { name: "Parks & trails", color: "#1f4d3f", on: true, layer: L.layerGroup([
+    dot([34.3740, -89.5300], "#1f4d3f", "<b>Neighborhood park</b><br>Sample location"),
+    dot([34.3560, -89.5080], "#1f4d3f", "<b>Community park</b><br>Sample location"),
+    dot([34.3790, -89.5060], "#1f4d3f", "<b>Trailhead</b><br>Sample location"),
+  ]) },
+  { name: "Road work", color: "#d9a441", on: true, layer: L.layerGroup([
+    L.polyline([[34.3700, -89.5192], [34.3775, -89.5194]], { color: "#d9a441", weight: 7 }).bindPopup("<b>Repaving</b><br>Lane closures 7 AM – 4 PM<br>Sample project"),
+  ]) },
+  { name: "Bus stops", color: "#5b7fa6", on: false, layer: L.layerGroup([
+    dot([34.3668, -89.5175], "#5b7fa6", "<b>Square stop</b><br>Next bus: 6 min (sample)"),
+    dot([34.3640, -89.5290], "#5b7fa6", "<b>University Ave stop</b><br>Next bus: 12 min (sample)"),
+    dot([34.3600, -89.5150], "#5b7fa6", "<b>S. Lamar stop</b><br>Next bus: 3 min (sample)"),
+  ]) },
+];
+
+const list = document.getElementById("layer-list");
+LAYERS.forEach((l, i) => {
+  if (l.on) l.layer.addTo(map);
+  list.insertAdjacentHTML("beforeend", `<label class="layer"><input type="checkbox" data-i="${i}" ${l.on ? "checked" : ""}><span class="swatch" style="background:${l.color}"></span>${l.name}</label>`);
+});
+list.addEventListener("change", e => { const l = LAYERS[e.target.dataset.i]; e.target.checked ? l.layer.addTo(map) : map.removeLayer(l.layer); });
+
+let you;
+function inspect(ll, label) {
+  const z = zoneFor(ll);
+  const html = `<b>${label}</b><br>Trash &amp; recycling: <b>${z ? z.day : "Outside city limits"}</b><br><a href="forms.html">Report an issue here</a>`;
+  you ? you.setLatLng(ll) : you = L.marker(ll).addTo(map);
+  you.bindPopup(html).openPopup();
+}
+map.on("click", e => inspect(e.latlng, "Selected location"));
+
+document.getElementById("addr-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const q = document.getElementById("addr").value.trim();
+  const msg = document.getElementById("addr-msg");
+  if (!q) return;
+  msg.textContent = "Looking up…";
+  try {
+    const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&bounded=1&viewbox=-89.60,34.42,-89.44,34.30&q=${encodeURIComponent(q + ", Oxford, MS")}`;
+    const [hit] = await (await fetch(url)).json();
+    if (!hit) { msg.textContent = "Couldn't find that address in Oxford. Try tapping the map instead."; return; }
+    const ll = L.latLng(+hit.lat, +hit.lon);
+    map.setView(ll, 16);
+    inspect(ll, q);
+    msg.textContent = "";
+  } catch { msg.textContent = "Address lookup is unavailable right now. Tap the map instead."; }
+});
+</script>
+</body>
+</html>
