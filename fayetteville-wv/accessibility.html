@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Accessibility | Town of Fayetteville Concept</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%231e4a52'/%3E%3Cpath d='M6 19h36M9 36Q24 8 39 36' stroke='%23f1e6d2' stroke-width='3.5' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="concept on-dark" role="note">
+  <div class="wrap">
+    <span><strong>Concept design</strong> by Aaron Matson for the Town of Fayetteville Website RFP. Not the official Town website; all content is sample content.</span>
+    <button class="notes-btn" type="button" data-notes aria-pressed="false">Show RFP notes</button>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1e4a52"/><path d="M6 19h36M9 36Q24 8 39 36M15 19v6M24 19v3M33 19v6" stroke="#f1e6d2" stroke-width="3" fill="none"/></svg>
+      <span class="brand-name">Town of Fayetteville<small>West Virginia</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        <li>
+          <button class="nav-btn" type="button" aria-expanded="false" aria-controls="dd-res">Residents</button>
+          <div class="dropdown" id="dd-res" hidden><ul>
+            <li><a href="https://www.xpress-pay.com/">Pay utility bill<span class="sr-only"> (opens Xpress-pay)</span></a></li>
+            <li><a href="#">Trash &amp; recycling</a></li>
+            <li><a href="#">Start or stop water service</a></li>
+            <li><a href="#">Report a concern</a></li>
+            <li><a href="#">Police &amp; fire</a></li>
+          </ul></div>
+        </li>
+        <li>
+          <button class="nav-btn" type="button" aria-expanded="false" aria-controls="dd-vis">Visitors</button>
+          <div class="dropdown" id="dd-vis" hidden><ul>
+            <li><a href="#">Parking downtown</a></li>
+            <li><a href="#bridge-day">Bridge Day</a></li>
+            <li><a href="#events">Events calendar</a></li>
+            <li><a href="https://www.nps.gov/neri/">New River Gorge National Park<span class="sr-only"> (opens nps.gov)</span></a></li>
+          </ul></div>
+        </li>
+        <li>
+          <button class="nav-btn" type="button" aria-expanded="false" aria-controls="dd-biz">Business</button>
+          <div class="dropdown" id="dd-biz" hidden><ul>
+            <li><a href="#">Business license</a></li>
+            <li><a href="#">Zoning &amp; building permits</a></li>
+            <li><a href="#">Bids &amp; procurement</a></li>
+            <li><a href="#">B&amp;O tax</a></li>
+          </ul></div>
+        </li>
+        <li>
+          <button class="nav-btn" type="button" aria-expanded="false" aria-controls="dd-gov">Government</button>
+          <div class="dropdown" id="dd-gov" hidden><ul>
+            <li><a href="meetings.html">Meetings, agendas &amp; minutes</a></li>
+            <li><a href="meetings.html#library">Document library</a></li>
+            <li><a href="https://codelibrary.amlegal.com/">Town code<span class="sr-only"> (opens American Legal Publishing)</span></a></li>
+            <li><a href="#">Mayor, recorder &amp; council</a></li>
+            <li><a href="#">Departments &amp; staff</a></li>
+          </ul></div>
+        </li>
+        <li><a aria-current="page" href="accessibility.html">Accessibility</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="page-head on-dark">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Accessibility</li></ol></nav>
+      <h1>Accessibility</h1>
+      <p>The Town wants every resident and visitor to be able to use this website, including people who use screen readers, magnifiers, voice control or a keyboard alone.</p>
+    </div>
+  </div>
+
+  <div class="wrap layout">
+    <div>
+      <section class="card" aria-labelledby="stmt-title">
+        <h2 id="stmt-title">Accessibility statement</h2>
+        <p><strong>Standard.</strong> This site is designed, built and tested to conform to the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA, the standard adopted under ADA Title II for state and local government websites.</p>
+        <p><strong>How we test.</strong> Every template is tested before launch with automated tools and by people using screen readers (NVDA, JAWS, VoiceOver), screen magnification, voice control and keyboard alone. An independent reviewer checks the site before launch.</p>
+        <p><strong>What we don't use.</strong> We don't rely on accessibility overlays or widgets. Accessibility is built into the site itself.</p>
+        <p><strong>Known limits.</strong> Some older PDFs, such as past audits, aren't fully accessible yet and are labeled in the <a href="meetings.html#library">document library</a>. Some outside services we link to, including online bill pay and the Town code, are run by other companies; we flag problems with them to those companies.</p>
+        <p class="hint">Last reviewed: draft for launch, April 2027.</p>
+        <p class="rfp-note">Pre-launch deliverable: draft public accessibility statement with a way to report barriers. It names third-party services whose accessibility the Town can't control, as the RFP asks.</p>
+      </section>
+
+      <section class="card" id="report" aria-labelledby="report-title">
+        <h2 id="report-title">Report a barrier</h2>
+        <p>Couldn't read something, fill out a form or find what you needed? Tell us. A staff member replies within two business days and will get you the information another way in the meantime.</p>
+
+        <div class="error-summary" id="error-summary" tabindex="-1" role="alert" hidden>
+          <h3>There is a problem</h3>
+          <ul></ul>
+        </div>
+
+        <form id="report-form" novalidate>
+          <div class="field">
+            <label for="r-page">Page or document <span class="req">(required)</span></label>
+            <span class="hint" id="r-page-hint">Paste the web address, or describe it, like "December council minutes"</span>
+            <p class="err" id="r-page-err" hidden></p>
+            <input type="text" id="r-page" aria-describedby="r-page-hint r-page-err" required>
+          </div>
+          <div class="field">
+            <label for="r-desc">What happened? <span class="req">(required)</span></label>
+            <p class="err" id="r-desc-err" hidden></p>
+            <textarea id="r-desc" rows="4" aria-describedby="r-desc-err" required></textarea>
+          </div>
+          <fieldset>
+            <legend>What were you using? <span class="hint">(optional)</span></legend>
+            <div class="radios">
+              <label><input type="radio" name="tech" value="sr"> Screen reader</label>
+              <label><input type="radio" name="tech" value="mag"> Screen magnifier or zoom</label>
+              <label><input type="radio" name="tech" value="voice"> Voice control</label>
+              <label><input type="radio" name="tech" value="kb"> Keyboard only</label>
+              <label><input type="radio" name="tech" value="other"> Something else, or prefer not to say</label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="r-email">Email, if you'd like a reply <span class="hint">(optional)</span></label>
+            <p class="err" id="r-email-err" hidden></p>
+            <input type="email" id="r-email" autocomplete="email" aria-describedby="r-email-err">
+          </div>
+          <button class="btn" type="submit">Send report</button>
+        </form>
+
+        <div class="success" id="report-ok" tabindex="-1" hidden>
+          <h3>Thank you. Your report was sent.</h3>
+          <p>Your reference number is <strong id="ok-ref"></strong>. <span id="ok-reply"></span></p>
+          <p class="hint">The Town Clerk's office was notified by email. (Demo: nothing was sent.)</p>
+        </div>
+        <p class="rfp-note">Functionality 8: accessible forms with confirmation and staff notification. Errors appear in a summary that gets focus, link to each field, and are tied to the field so screen readers announce them.</p>
+      </section>
+
+      <section class="card" id="staff" aria-labelledby="staff-title">
+        <span class="meta">For Town staff</span>
+        <h2 id="staff-title">Publishing guardrails</h2>
+        <p>Staff build pages from ready-made blocks. Before a page goes live, the editor checks it. Try it: this sample page has four problems. Fix them and publish.</p>
+        <div class="editor">
+          <form id="editor" aria-label="Sample page editor">
+            <div class="field"><label for="e-title">Section heading</label><input type="text" id="e-title" value="Spring cleanup week"></div>
+            <div class="field">
+              <label for="e-level">Heading level</label>
+              <select id="e-level"><option value="h4" selected>Heading 4</option><option value="h2">Heading 2</option></select>
+            </div>
+            <div class="field">
+              <label for="e-alt">Image alt text</label>
+              <input type="text" id="e-alt" aria-describedby="e-alt-hint">
+              <span class="hint" id="e-alt-hint">Example: Photo of volunteers picking up litter on Court Street</span>
+            </div>
+            <label class="check"><input type="checkbox" id="e-deco"> Image is decorative only</label>
+            <div class="field"><label for="e-link">Link text</label><input type="text" id="e-link" value="click here"></div>
+            <div class="field">
+              <label for="e-color">Button color (Town palette)</label>
+              <select id="e-color">
+                <option value="#e8833a" selected>Bridge Day Orange #e8833a</option>
+                <option value="#9a3d1c">Bridge Day Orange, accessible #9a3d1c</option>
+                <option value="#5f9ea0">Gorge Teal #5f9ea0</option>
+                <option value="#1e4a52">Gorge Teal, accessible #1e4a52</option>
+              </select>
+            </div>
+            <button class="btn" type="submit">Publish</button>
+            <p class="status-line" id="e-status" role="status" aria-live="polite"></p>
+          </form>
+          <div>
+            <h3>Checklist</h3>
+            <ul class="checks" id="e-checks"></ul>
+            <h3>Preview</h3>
+            <div class="preview" id="e-preview">
+              <h4 data-h>Spring cleanup week</h4>
+              <p data-img class="hint"></p>
+              <p>Sign up to volunteer: <a href="#staff" data-link>click here</a></p>
+              <span class="pv-btn">Volunteer</span>
+            </div>
+          </div>
+        </div>
+        <p class="rfp-note">Objective 2: staff update the site on their own, with guardrails that keep content accessible. The palette shows how brand colors that fail contrast get a darker accessible variant instead of being dropped.</p>
+      </section>
+    </div>
+
+    <aside>
+      <div class="aside-card tint">
+        <h2>Prefer to call?</h2>
+        <p>Call Town Hall at <a href="tel:+13045740101">304-574-0101</a>, Mon–Fri, 8:00 AM – 4:00 PM, or stop by 125 North Court Street.</p>
+      </div>
+      <div class="aside-card">
+        <h2>Need another format?</h2>
+        <p>Ask for any document in large print, plain text or another format and we'll provide it at no cost.</p>
+      </div>
+      <div class="aside-card">
+        <h2>Who does what</h2>
+        <ul>
+          <li>The web vendor makes the templates, menus and forms accessible.</li>
+          <li>Town staff make the content they post accessible, with the checks above.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>Town of Fayetteville</h2>
+        <p>Town Hall<br>125 North Court Street<br>Fayetteville, WV 25840</p>
+        <p><a href="tel:+13045740101">304-574-0101</a><br>Mon–Fri, 8:00 AM – 4:00 PM</p>
+      </div>
+      <div>
+        <h2>Residents</h2>
+        <ul><li><a href="https://www.xpress-pay.com/">Pay a bill<span class="sr-only"> (opens Xpress-pay)</span></a></li><li><a href="meetings.html">Meetings</a></li><li><a href="accessibility.html#report">Report a concern</a></li></ul>
+      </div>
+      <div>
+        <h2>Records</h2>
+        <ul><li><a href="meetings.html#library">Document library</a></li><li><a href="https://codelibrary.amlegal.com/">Town code<span class="sr-only"> (opens American Legal Publishing)</span></a></li><li><a href="#">Bids</a></li></ul>
+      </div>
+      <div>
+        <h2>Connect</h2>
+        <ul><li><a href="https://www.facebook.com/">Facebook<span class="sr-only"> (opens Facebook)</span></a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="#">Privacy</a></li></ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>Concept design by <a href="../index.html">Aaron Matson</a>. Not affiliated with or endorsed by the Town of Fayetteville.</span>
+      <span>Built to WCAG 2.1 AA</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Town of Fayetteville, West Virginia | Website Concept</title>
+<meta name="description" content="Concept redesign of the Town of Fayetteville, West Virginia website, prepared for the 2026 Town Website RFP.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%231e4a52'/%3E%3Cpath d='M6 19h36M9 36Q24 8 39 36' stroke='%23f1e6d2' stroke-width='3.5' fill='none'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"GovernmentOrganization","name":"Town of Fayetteville","address":{"@type":"PostalAddress","streetAddress":"125 North Court Street","addressLocality":"Fayetteville","addressRegion":"WV","postalCode":"25840"},"telephone":"+1-304-574-0101"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="concept on-dark" role="note">
+  <div class="wrap">
+    <span><strong>Concept design</strong> by Aaron Matson for the Town of Fayetteville Website RFP. Not the official Town website; all content is sample content.</span>
+    <button class="notes-btn" type="button" data-notes aria-pressed="false">Show RFP notes</button>
+  </div>
+</div>
+
+<div class="alert" role="region" aria-label="Town alert" id="alert">
+  <div class="wrap">
+    <strong>Snow notice:</strong>
+    <span>No parking on Court Street and other posted snow routes while plows are out. <a href="#">Snow route map</a></span>
+    <button type="button" aria-label="Dismiss alert" data-dismiss="alert">✕</button>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1e4a52"/><path d="M6 19h36M9 36Q24 8 39 36M15 19v6M24 19v3M33 19v6" stroke="#f1e6d2" stroke-width="3" fill="none"/></svg>
+      <span class="brand-name">Town of Fayetteville<small>West Virginia</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        <li>
+          <button class="nav-btn" type="button" aria-expanded="false" aria-controls="dd-res">Residents</button>
+          <div class="dropdown" id="dd-res" hidden><ul>
+            <li><a href="https://www.xpress-pay.com/">Pay utility bill<span class="sr-only"> (opens Xpress-pay)</span></a></li>
+            <li><a href="#">Trash &amp; recycling</a></li>
+            <li><a href="#">Start or stop water service</a></li>
+            <li><a href="#">Report a concern</a></li>
+            <li><a href="#">Police &amp; fire</a></li>
+          </ul></div>
+        </li>
+        <li>
+          <button class="nav-btn" type="button" aria-expanded="false" aria-controls="dd-vis">Visitors</button>
+          <div class="dropdown" id="dd-vis" hidden><ul>
+            <li><a href="#">Parking downtown</a></li>
+            <li><a href="#bridge-day">Bridge Day</a></li>
+            <li><a href="#events">Events calendar</a></li>
+            <li><a href="https://www.nps.gov/neri/">New River Gorge National Park<span class="sr-only"> (opens nps.gov)</span></a></li>
+          </ul></div>
+        </li>
+        <li>
+          <button class="nav-btn" type="button" aria-expanded="false" aria-controls="dd-biz">Business</button>
+          <div class="dropdown" id="dd-biz" hidden><ul>
+            <li><a href="#">Business license</a></li>
+            <li><a href="#">Zoning &amp; building permits</a></li>
+            <li><a href="#">Bids &amp; procurement</a></li>
+            <li><a href="#">B&amp;O tax</a></li>
+          </ul></div>
+        </li>
+        <li>
+          <button class="nav-btn" type="button" aria-expanded="false" aria-controls="dd-gov">Government</button>
+          <div class="dropdown" id="dd-gov" hidden><ul>
+            <li><a href="meetings.html">Meetings, agendas &amp; minutes</a></li>
+            <li><a href="meetings.html#library">Document library</a></li>
+            <li><a href="https://codelibrary.amlegal.com/">Town code<span class="sr-only"> (opens American Legal Publishing)</span></a></li>
+            <li><a href="#">Mayor, recorder &amp; council</a></li>
+            <li><a href="#">Departments &amp; staff</a></li>
+          </ul></div>
+        </li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-pay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+    <symbol id="i-meet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/></symbol>
+    <symbol id="i-permit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4M4 4h13l-2 4 2 4H4"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17v2M18 17v2M3 13l2-6h14l2 6v4H3z"/><circle cx="7.5" cy="13.5" r=".6"/><circle cx="16.5" cy="13.5" r=".6"/></symbol>
+    <symbol id="i-bridge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 9h22M3 20Q12 2 21 20M8 9v4M12 9v2M16 9v4"/></symbol>
+    <symbol id="i-mtn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20l7-12 4 6 3-4 6 10z"/></symbol>
+    <symbol id="i-food" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2v20M4 2v6a3 3 0 0 0 6 0V2M17 2c-2 2-3 5-3 8h3v12"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-6h14l2 6M3 9h18v12H3zM9 21v-6h6v6"/></symbol>
+    <symbol id="i-gavel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13l-8 8-3-3 8-8M10 7l7 7M13 4l7 7M3 22h9"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M10 14L21 3M19 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></symbol>
+  </defs>
+</svg>
+
+<main id="main" tabindex="-1">
+  <section class="hero on-dark" aria-labelledby="hero-title">
+    <div class="wrap">
+      <h1 id="hero-title">Welcome to Fayetteville</h1>
+      <p class="lede">Town services for residents, and everything visitors need on the rim of the New River Gorge.</p>
+      <form class="search" role="search" id="search-form" action="#" autocomplete="off">
+        <label class="sr-only" for="q">Search the Town website</label>
+        <input id="q" name="q" type="search" placeholder="Try “where do I park?” or “council agenda”">
+        <button type="submit">Search</button>
+      </form>
+      <div class="results" id="results" hidden></div>
+      <p class="sr-only" id="results-status" role="status"></p>
+      <p class="rfp-note">Functionality 9: site search. Plain-language queries return a direct answer plus matching pages.</p>
+    </div>
+    <div class="bridge" aria-hidden="true">
+      <svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" fill="none">
+        <path d="M0 260V140l70 8 60 22 60 34 50 36 30 20zM1440 260V140l-70 8-60 22-60 34-50 36-30 20z" fill="currentColor"/>
+        <path d="M0 64h1440" stroke="currentColor" stroke-width="12"/>
+        <path d="M260 250Q720-90 1180 250" stroke="currentColor" stroke-width="16"/>
+        <path d="M300 64v158M380 64v109M460 64v70M540 64v42M620 64v24M700 64v16M740 64v16M820 64v24M900 64v42M980 64v70M1060 64v109M1140 64v158M100 64v84M180 64v110M1260 64v110M1340 64v84" stroke="currentColor" stroke-width="7"/>
+        <path d="M0 250c200-8 420 6 720 0s560-10 720 0v10H0z" fill="#2a6470" opacity=".6"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="paths wrap" aria-labelledby="paths-title">
+    <h2 id="paths-title" class="sr-only">Find what you need</h2>
+    <div class="tablist on-dark" role="tablist" aria-label="I am a">
+      <button class="tab" role="tab" id="tab-res" aria-selected="true" aria-controls="panel-res">Resident<small>Bills, meetings, permits</small></button>
+      <button class="tab" role="tab" id="tab-vis" aria-selected="false" aria-controls="panel-vis" tabindex="-1">Visitor<small>Parking, events, the Gorge</small></button>
+      <button class="tab" role="tab" id="tab-biz" aria-selected="false" aria-controls="panel-biz" tabindex="-1">Business<small>Licenses, zoning, bids</small></button>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="panel-res" aria-labelledby="tab-res" tabindex="0">
+      <ul class="tasks">
+        <li><a class="task" href="https://www.xpress-pay.com/"><span class="ico"><svg aria-hidden="true"><use href="#i-pay"/></svg></span><span>Pay utility bill <svg class="ext" aria-hidden="true"><use href="#i-ext"/></svg><small>Secure payment through Xpress-pay</small></span><span class="sr-only"> (opens Xpress-pay)</span></a></li>
+        <li><a class="task" href="meetings.html"><span class="ico"><svg aria-hidden="true"><use href="#i-meet"/></svg></span><span>Meetings &amp; agendas<small>Council, planning, zoning</small></span></a></li>
+        <li><a class="task" href="https://codelibrary.amlegal.com/"><span class="ico"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span>Town code <svg class="ext" aria-hidden="true"><use href="#i-ext"/></svg><small>Ordinances on American Legal</small></span><span class="sr-only"> (opens American Legal Publishing)</span></a></li>
+        <li><a class="task" href="#"><span class="ico"><svg aria-hidden="true"><use href="#i-trash"/></svg></span><span>Trash &amp; recycling<small>Pickup days and holiday changes</small></span></a></li>
+        <li><a class="task" href="#"><span class="ico"><svg aria-hidden="true"><use href="#i-permit"/></svg></span><span>Permits &amp; zoning<small>Building, fence, sign permits</small></span></a></li>
+        <li><a class="task" href="accessibility.html#report"><span class="ico"><svg aria-hidden="true"><use href="#i-flag"/></svg></span><span>Report a concern<small>Streets, water, website barriers</small></span></a></li>
+      </ul>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="panel-vis" aria-labelledby="tab-vis" tabindex="0" hidden>
+      <ul class="tasks">
+        <li><a class="task" href="#"><span class="ico"><svg aria-hidden="true"><use href="#i-car"/></svg></span><span>Parking downtown<small>Free lots, time limits, RV parking</small></span></a></li>
+        <li><a class="task" href="#bridge-day"><span class="ico"><svg aria-hidden="true"><use href="#i-bridge"/></svg></span><span>Bridge Day<small>Third Saturday in October</small></span></a></li>
+        <li><a class="task" href="#events"><span class="ico"><svg aria-hidden="true"><use href="#i-meet"/></svg></span><span>Events calendar<small>Festivals, markets, races</small></span></a></li>
+        <li><a class="task" href="https://www.nps.gov/neri/"><span class="ico"><svg aria-hidden="true"><use href="#i-mtn"/></svg></span><span>The Gorge <svg class="ext" aria-hidden="true"><use href="#i-ext"/></svg><small>Trails, climbing, rafting (NPS)</small></span><span class="sr-only"> (opens nps.gov)</span></a></li>
+        <li><a class="task" href="#"><span class="ico"><svg aria-hidden="true"><use href="#i-food"/></svg></span><span>Eat, shop, stay<small>Downtown businesses</small></span></a></li>
+        <li><a class="task" href="#"><span class="ico"><svg aria-hidden="true"><use href="#i-info"/></svg></span><span>Restrooms &amp; visitor info<small>Hours and locations</small></span></a></li>
+      </ul>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="panel-biz" aria-labelledby="tab-biz" tabindex="0" hidden>
+      <ul class="tasks">
+        <li><a class="task" href="#"><span class="ico"><svg aria-hidden="true"><use href="#i-store"/></svg></span><span>Business license<small>Apply or renew</small></span></a></li>
+        <li><a class="task" href="#"><span class="ico"><svg aria-hidden="true"><use href="#i-permit"/></svg></span><span>Zoning &amp; permits<small>Signs, renovations, new builds</small></span></a></li>
+        <li><a class="task" href="#"><span class="ico"><svg aria-hidden="true"><use href="#i-gavel"/></svg></span><span>Bids &amp; procurement<small>Open RFPs and awards</small></span></a></li>
+        <li><a class="task" href="#"><span class="ico"><svg aria-hidden="true"><use href="#i-pay"/></svg></span><span>B&amp;O tax<small>Forms and due dates</small></span></a></li>
+        <li><a class="task" href="#"><span class="ico"><svg aria-hidden="true"><use href="#i-bridge"/></svg></span><span>Event vendor permits<small>Bridge Day and festivals</small></span></a></li>
+        <li><a class="task" href="meetings.html#library"><span class="ico"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span>Forms library<small>Every Town form in one place</small></span></a></li>
+      </ul>
+    </div>
+    <p class="rfp-note">Objective 1: every service within two clicks. Built as an ARIA tab set: arrow keys move between audiences, Tab enters the task list.</p>
+  </section>
+
+  <section class="block" aria-labelledby="notices-title">
+    <div class="wrap">
+      <h2 id="notices-title" class="sr-only">Town notices</h2>
+      <div class="notices on-dark" id="notices" aria-roledescription="carousel" aria-label="Town notices">
+        <div class="notice-controls">
+          <button type="button" data-rotate aria-label="Pause notices">❚❚</button>
+          <button type="button" data-prev aria-label="Previous notice">‹</button>
+          <button type="button" data-next aria-label="Next notice">›</button>
+        </div>
+        <div id="slides" aria-live="off">
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+            <span class="meta">Water &amp; sewer</span>
+            <h3>New online bill pay is live</h3>
+            <p>Pay by card or bank account through Xpress-pay, set up autopay, and get a text before your due date.</p>
+          </div>
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3" hidden>
+            <span class="meta">Town Council</span>
+            <h3>Budget hearing set for March 1</h3>
+            <p>Read the draft budget in the document library before the hearing. Comments can be submitted online.</p>
+          </div>
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3" hidden>
+            <span class="meta">Streets</span>
+            <h3>Spring paving list posted</h3>
+            <p>See which streets are scheduled and when to expect lane closures downtown.</p>
+          </div>
+        </div>
+        <div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+      </div>
+      <p class="rfp-note">Accessibility: user controls to pause moving content. Rotation starts paused for anyone with reduced motion set, and stops while the carousel has hover or focus.</p>
+    </div>
+  </section>
+
+  <section class="block band" aria-labelledby="gov-title">
+    <div class="wrap two-col">
+      <div>
+        <div class="section-head"><h2 id="gov-title">Next public meeting</h2></div>
+        <article class="meeting-card">
+          <span class="meta">Town Council · Regular meeting</span>
+          <h3>Monday, January 4, 2027</h3>
+          <dl>
+            <dt>Time</dt><dd>6:00 PM</dd>
+            <dt>Place</dt><dd>Town Hall, 125 North Court Street</dd>
+            <dt>Watch</dt><dd>Live on the Town's Facebook page, with captions</dd>
+          </dl>
+          <ul class="doc-links">
+            <li><a href="meetings.html">Agenda (web page)</a> <small>· readable on any phone or screen reader</small></li>
+            <li><a href="#">Agenda (PDF)</a> <small>· tagged PDF, 120 KB</small></li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn" href="meetings.html">All meetings &amp; minutes</a>
+            <a class="btn ghost" href="#">Get agendas by email</a>
+          </div>
+          <p class="rfp-note">Functionality 6: agendas publish as an HTML page first and a tagged PDF second, so they work on slow phones and screen readers.</p>
+        </article>
+      </div>
+      <div id="news">
+        <div class="section-head"><h2>Town news</h2><a href="#">All news</a></div>
+        <ul class="news">
+          <li><a href="#"><span class="meta">Public Works · Dec 18</span><h3>Holiday trash schedule</h3><p>Pickup shifts one day later the weeks of Christmas and New Year's Day.</p></a></li>
+          <li><a href="#"><span class="meta">Town Council · Dec 15</span><h3>What council approved in December</h3><p>A short plain-language summary, with links to the full minutes and video.</p></a></li>
+          <li><a href="#"><span class="meta">Police · Dec 10</span><h3>Winter parking reminders</h3><p>Where you can and can't park when snow routes are in effect.</p></a></li>
+        </ul>
+        <p class="rfp-note">Functionality 4: news and announcements. Staff publish from a reusable "news item" block.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="events" aria-labelledby="events-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="events-title">Upcoming events</h2><a href="#">Full calendar</a></div>
+      <ul class="events">
+        <li><a href="#"><span class="date"><b>1</b><span>Jan</span></span><span><h3>New Year's Day</h3><p>Town Hall closed</p></span></a></li>
+        <li><a href="#"><span class="date"><b>4</b><span>Jan</span></span><span><h3>Town Council meeting</h3><p>6:00 PM · Town Hall</p></span></a></li>
+        <li><a href="#"><span class="date"><b>12</b><span>Jan</span></span><span><h3>Planning Commission</h3><p>5:30 PM · Town Hall</p></span></a></li>
+        <li><a href="#"><span class="date"><b>23</b><span>Jan</span></span><span><h3>Winter farmers market</h3><p>10:00 AM · Downtown</p></span></a></li>
+      </ul>
+      <p class="rfp-note">Functionality 5: events calendar, filterable by audience, with add-to-calendar links.</p>
+    </div>
+  </section>
+
+  <section class="block" id="bridge-day" aria-labelledby="bd-title">
+    <div class="wrap">
+      <div class="bridge-day on-dark">
+        <div class="copy">
+          <span class="meta">Saturday, October 16, 2027</span>
+          <h2 id="bd-title">Bridge Day</h2>
+          <p>One day a year the New River Gorge Bridge closes to cars and opens to walkers, BASE jumpers and rappellers. Plan parking and shuttles before you come.</p>
+          <div class="btn-row">
+            <a class="btn" href="#">Parking &amp; shuttles</a>
+            <a class="btn ghost" href="#">Vendor permits</a>
+          </div>
+        </div>
+        <ul class="facts">
+          <li><b>3rd Saturday</b><span>of October, every year</span></li>
+          <li><b>Shuttle-only</b><span>access to the bridge on event day</span></li>
+          <li><b>Accessible</b><span>shuttle and viewing areas, request ahead</span></li>
+        </ul>
+      </div>
+      <p class="rfp-note">Visitor audience: the busiest day of the year gets a permanent, phone-first page instead of a buried PDF.</p>
+    </div>
+  </section>
+
+  <section class="block band" aria-labelledby="a11y-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="a11y-title">Built so everyone can use it</h2>
+        <a href="accessibility.html">Accessibility statement</a>
+      </div>
+      <ul class="inclusive">
+        <li><b>Works with a keyboard</b><span>Every menu, tab and form works without a mouse, with a visible focus ring.</span></li>
+        <li><b>Zoom to 400%</b><span>Text reflows into one column. Nothing gets cut off.</span></li>
+        <li><b>Fast on rural signal</b><span>No web fonts and no heavy images. Pages load quickly on a weak signal.</span></li>
+        <li><b>Something not working?</b><span><a href="accessibility.html#report">Report a barrier</a>. A person answers within two business days.</span></li>
+      </ul>
+      <p class="rfp-note">Accessibility is built into the templates, not added with an overlay. The RFP treats overlay-based proposals as non-responsive.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>Town of Fayetteville</h2>
+        <p>Town Hall<br>125 North Court Street<br>Fayetteville, WV 25840</p>
+        <p><a href="tel:+13045740101">304-574-0101</a><br>Mon–Fri, 8:00 AM – 4:00 PM</p>
+      </div>
+      <div>
+        <h2>Residents</h2>
+        <ul><li><a href="https://www.xpress-pay.com/">Pay a bill<span class="sr-only"> (opens Xpress-pay)</span></a></li><li><a href="meetings.html">Meetings</a></li><li><a href="accessibility.html#report">Report a concern</a></li></ul>
+      </div>
+      <div>
+        <h2>Records</h2>
+        <ul><li><a href="meetings.html#library">Document library</a></li><li><a href="https://codelibrary.amlegal.com/">Town code<span class="sr-only"> (opens American Legal Publishing)</span></a></li><li><a href="#">Bids</a></li></ul>
+      </div>
+      <div>
+        <h2>Connect</h2>
+        <ul><li><a href="https://www.facebook.com/">Facebook<span class="sr-only"> (opens Facebook)</span></a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="#">Privacy</a></li></ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span>Concept design by <a href="../index.html">Aaron Matson</a>. Not affiliated with or endorsed by the Town of Fayetteville.</span>
+      <span>Built to WCAG 2.1 AA</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
