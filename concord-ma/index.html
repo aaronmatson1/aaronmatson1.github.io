@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Concord Free Public Library | Website Concept</title>
+<meta name="description" content="Concept redesign of the Concord Free Public Library website, prepared for Town of Concord RFP 27-2035.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='6' fill='%231e3247'/%3E%3Ctext x='24' y='33' font-family='Georgia' font-size='26' text-anchor='middle' fill='%23f6f3ec'%3EC%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="concept" role="note">
+  <div class="wrap">
+    <span><strong>Concept design</strong> by Aaron Matson for Town of Concord RFP 27-2035. Not the official library website; events and some details are sample content.</span>
+    <a href="https://concordlibrary.org">Visit the official site</a>
+  </div>
+</div>
+
+<div class="notice" role="region" aria-label="Library notice">
+  <div class="wrap">
+    <span><strong>Holiday hours:</strong> All locations close at 1 PM on Thursday, December 24, and are closed December 25.</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Concord Free Public Library home">
+      <span class="brand-name">Concord Free Public Library</span>
+      <span class="brand-est">Concord, Massachusetts · Est. 1873</span>
+    </a>
+    <div class="utility">
+      <a href="https://concord.minlib.net">Catalog</a>
+      <a href="https://concord.minlib.net">My Account</a>
+      <button class="text-btn" type="button" data-textsize aria-pressed="false">Larger text</button>
+      <button class="text-btn menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    </div>
+  </div>
+  <nav class="main-nav" id="main-nav" aria-label="Main">
+    <ul class="wrap">
+      <li><a href="#visit">Visit</a></li>
+      <li><a href="#borrow">Borrow</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#events" data-filter-link="kids">Kids &amp; Teens</a></li>
+      <li><a href="#collections">Special Collections</a></li>
+      <li><a href="#involved">Get Involved</a></li>
+      <li class="nav-mobile"><a href="https://concord.minlib.net">Catalog</a></li>
+      <li class="nav-mobile"><a href="https://concord.minlib.net">My Account</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="today" id="today-status">Today at the library</p>
+      <h1 id="hero-title">Books, ideas and good company, <em>free to all.</em></h1>
+
+      <form class="search" id="search-form" role="search" aria-label="Search the library">
+        <fieldset class="scope">
+          <legend class="sr-only">What to search</legend>
+          <label><input type="radio" name="scope" value="catalog" checked> The catalog</label>
+          <label><input type="radio" name="scope" value="site"> Events &amp; this site</label>
+        </fieldset>
+        <div class="search-row">
+          <label for="q" class="sr-only">Search terms</label>
+          <input id="q" name="q" type="search" autocomplete="off" placeholder="Title, author or subject">
+          <button type="submit">Search</button>
+        </div>
+        <div class="results" id="results" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="borrow" aria-labelledby="borrow-title">
+    <div class="wrap">
+      <h2 id="borrow-title">Most requested</h2>
+      <ul class="tasks">
+        <li><a href="#"><span class="task-t">Get a library card</span><span class="task-d">Free for Massachusetts residents. Apply online, pick up at either desk.</span></a></li>
+        <li><a href="#"><span class="task-t">Museum &amp; recreation passes</span><span class="task-d">Reserve free or discounted admission to Boston-area museums.</span></a></li>
+        <li><a href="#"><span class="task-t">eBooks, audiobooks &amp; film</span><span class="task-d">Libby, Hoopla and Kanopy, plus the New York Times and Wall Street Journal.</span></a></li>
+        <li><a href="#"><span class="task-t">Home delivery</span><span class="task-d">Books and films brought to your door if getting to the library is hard.</span></a></li>
+        <li><a href="#"><span class="task-t">Reserve a room</span><span class="task-d">Private study rooms and public meeting rooms at the Main Library.</span></a></li>
+        <li><a href="#"><span class="task-t">Library of Things</span><span class="task-d">Borrow tools, games, telescopes and seeds from the Seed Lending Library.</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section alt" id="events" aria-labelledby="events-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="events-title">Coming up</h2>
+        <a class="more" href="#">Full calendar</a>
+      </div>
+      <div class="filters" role="group" aria-label="Show events for">
+        <button type="button" aria-pressed="true" data-filter="all">All</button>
+        <button type="button" aria-pressed="false" data-filter="main">Main Library</button>
+        <button type="button" aria-pressed="false" data-filter="fowler">Fowler Branch</button>
+        <button type="button" aria-pressed="false" data-filter="kids">Kids &amp; Teens</button>
+      </div>
+      <ol class="events" id="event-list"></ol>
+    </div>
+  </section>
+
+  <section class="collections" id="collections" aria-labelledby="collections-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Special Collections</p>
+        <h2 id="collections-title">The record of Concord, kept in Concord.</h2>
+        <p>Manuscripts, letters, maps and photographs from Emerson, Thoreau, the Alcotts, Hawthorne and the town itself. Open to researchers Tuesday through Friday, 9 to 5.</p>
+        <a class="button-light" href="#">Plan a research visit</a>
+      </div>
+      <ul class="collection-links">
+        <li><a href="#">Finding aids</a></li>
+        <li><a href="#">Essays on Concord history</a></li>
+        <li><a href="#">Oral history collection</a></li>
+        <li><a href="#">Town of Concord archives</a></li>
+        <li><a href="#">Current exhibitions</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <h2 id="visit-title">Visit</h2>
+      <div class="locations">
+        <article class="location" data-location="main">
+          <h3>Main Library</h3>
+          <p class="status" data-status="main"></p>
+          <address>129 Main Street<br>Concord, MA 01742<br><a href="tel:+19783183300">(978) 318-3300</a></address>
+          <table class="hours" data-hours="main"><caption class="sr-only">Main Library hours</caption></table>
+        </article>
+        <article class="location" data-location="fowler">
+          <h3>Fowler Branch</h3>
+          <p class="status" data-status="fowler"></p>
+          <address>1322 Main Street, West Concord<br>Concord, MA 01742<br><a href="tel:+19783183350">(978) 318-3350</a></address>
+          <table class="hours" data-hours="fowler"><caption class="sr-only">Fowler Branch hours</caption></table>
+        </article>
+      </div>
+      <p class="fine"><a href="#">Accessibility, parking and directions</a></p>
+    </div>
+  </section>
+
+  <section class="section alt" id="involved" aria-labelledby="involved-title">
+    <div class="wrap involved">
+      <div>
+        <h2 id="involved-title">The library newsletter</h2>
+        <p>New arrivals, upcoming talks and library news, once a month.</p>
+      </div>
+      <form class="signup" id="signup">
+        <label for="email" class="sr-only">Email address</label>
+        <input id="email" type="email" required placeholder="Your email address" autocomplete="email">
+        <button type="submit">Subscribe</button>
+        <p class="signup-msg" id="signup-msg" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="brand-name">Concord Free Public Library</p>
+      <p>A department of the Town of Concord, supported by the Library Corporation and the Friends of the Library.</p>
+    </div>
+    <ul>
+      <li><a href="#">About the library</a></li>
+      <li><a href="#">Policies</a></li>
+      <li><a href="#">Volunteer</a></li>
+      <li><a href="#">Give to the library</a></li>
+      <li><a href="#">Contact us</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
